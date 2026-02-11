@@ -1,0 +1,67 @@
+Criar um clone completo do InShot para a web (navegador) é um projeto extremamente ambicioso e complexo, pois exige processamento de vídeo pesado, manipulação de áudio e inteligência artificial rodando diretamente no browser ou na nuvem.
+Abaixo, preparei um prompt altamente técnico e estruturado que você pode usar com IAs de programação (como o próprio Gemini Code, ChatGPT, Claude ou Cursor) para gerar a arquitetura e o código base desse projeto.
+O Prompt (Copie e Cole)
+# Role
+Atue como um Engenheiro de Software Sênior Especialista em Processamento de Vídeo, WebAssembly e Inteligência Artificial.
+
+# Objetivo
+Criar a arquitetura completa e o código inicial para uma aplicação web (SaaS) que replique as funcionalidades do aplicativo móvel "InShot", incluindo um "Editor Automático" baseado em IA para fotos e vídeos.
+
+# Tech Stack Obrigatória
+- **Frontend:** Next.js (React), TypeScript, Tailwind CSS (para UI responsiva estilo mobile/desktop).
+- **Processamento de Vídeo (Core):** FFmpeg.wasm (para processamento no lado do cliente) ou uma solução híbrida com Node.js/Python no backend para renderizações pesadas.
+- **Canvas/Manipulação:** Fabric.js ou Konva.js (para camadas de texto, stickers e sobreposições).
+- **Audio:** Web Audio API (para mixagem e ondas sonoras).
+- **IA / Automação:** TensorFlow.js ou API da OpenAI/RunwayML (para a função de edição automática).
+- **Estado:** Zustand ou Redux.
+
+# Requisitos Funcionais (Clone do InShot)
+
+1. **Editor de Vídeo (Linha do Tempo Multitrack):**
+   - Ferramentas: Cortar (Trim), Dividir (Split), Excluir, Controle de Velocidade (Speed Ramping).
+   - Canvas: Ajuste de proporção (1:1, 9:16, 16:9) com desfoque de fundo automático.
+   - Transições: Biblioteca de transições entre clipes.
+
+2. **Editor de Fotos:**
+   - Filtros, Ajustes (HSL, Brilho, Contraste), Recorte e Rotação.
+   - Funcionalidade de Colagem (Grids).
+
+3. **Camadas (Layers):**
+   - Adição de Texto (com fontes personalizadas e animações de entrada/saída).
+   - Stickers/Emojis e PIP (Picture-in-Picture) para sobrepor vídeos/fotos.
+
+4. **Áudio:**
+   - Extração de áudio de vídeos.
+   - Biblioteca de efeitos sonoros.
+   - Gravação de voz (Voiceover).
+   - Sincronização manual na timeline.
+
+# A "Killer Feature": Editor Automático (Magic Edit)
+Esta é a prioridade. O sistema deve ter um botão "Criação Automática" que recebe Mídia Bruta (vários vídeos/fotos) + Uma Música e realiza:
+   - **Detecção de Beat:** Analisa a música e marca as batidas.
+   - **Corte Inteligente:** Usa IA para identificar as melhores partes dos vídeos (ex: onde há rostos ou ação) e remove trechos estáticos/silenciosos.
+   - **Montagem:** Sincroniza os cortes com as batidas da música automaticamente.
+
+# Requisitos de UI/UX
+- Interface escura (Dark Mode padrão).
+- Design responsivo: Deve funcionar como um app nativo em navegadores móveis (PWA) e como desktop app no PC.
+- Preview em tempo real suave (sem lag).
+
+# Entregáveis Esperados Agora
+1. Estrutura de pastas do projeto (Next.js App Router).
+2. Código do componente `VideoEditor.tsx` integrando o `ffmpeg.wasm`.
+3. Lógica do algoritmo de "Edição Automática" (pseudocódigo ou implementação em Python/JS para detecção de beats e cortes).
+4. `Schema` do banco de dados (se necessário para salvar projetos).
+
+Comece planejando a arquitetura do sistema de "Edição Automática".
+
+Por que estruturei o prompt assim?
+ * Tech Stack Específica (FFmpeg.wasm): O InShot roda no celular. Para rodar no navegador, você precisa usar WebAssembly (Wasm) para processar vídeo sem precisar enviar arquivos gigantes para um servidor (o que custaria caro). O prompt força o uso dessa tecnologia.
+ * Multitrack & Canvas: Editores de vídeo não são apenas HTML/CSS. Eles precisam de um elemento <canvas> para desenhar o vídeo frame a frame. Mencionei Fabric.js ou Konva.js para facilitar a manipulação de stickers e textos sobre o vídeo.
+ * A "Edição Automática": Detalhei como a IA deve funcionar (Detecção de batidas + Detecção de ação), para que a IA não crie apenas um editor manual, mas o editor "mágico" que você pediu.
+Próximos Passos Recomendados
+Como esse é um sistema gigante, sugiro que, após usar o prompt acima, você peça para a IA construir o projeto em fases:
+ * Fase 1: Apenas o upload de vídeo e o corte (Trim) funcionando no navegador.
+ * Fase 2: Adicionar camadas de texto e stickers sobre o vídeo.
+ * Fase 3: Implementar a IA de edição automática.
+Gostaria que eu gerasse o código da "Fase 1" (Upload e Corte básico com FFmpeg) para você começar?
